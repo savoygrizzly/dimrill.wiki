@@ -1,6 +1,6 @@
 # A more concrete example
 
-We will use a simple expressJS + JWT example even though Dimrill isn't specifically as an express middleware, so you can use it with the framework of your choosing.
+For this example we will use a simple expressJS + JWT example even though Dimrill isn't specifically as an express middleware, so you can use it with the framework of your choosing.
 In the example below we'll setup an authorization flow on a fictional `system` for agent James-Bond - 007.
 
 First of all let's create a new project `mkdir dimrill-express && cd dimrill-express && yarn init`
