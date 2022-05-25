@@ -9,7 +9,7 @@ By being policy based rather than role based, Dimrill offers a much finer granul
 
 ## Quickstart
 
-First of all, add Dimrill to your prject using your favorite package manager.
+First of all, add Dimrill to your project using your favorite package manager.
 
 `yarn add dimrill`
 
