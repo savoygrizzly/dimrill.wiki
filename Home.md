@@ -127,6 +127,8 @@ Then let's install the frameworks we will need `yarn add express jsonwebtoken di
 
 _N.B You can also download this example by cloning this repository and using the folder in `examples -> express`_
 
+### Project structure
+
 This is what our project structure will look like
 ```
 |-- .env
@@ -151,6 +153,7 @@ This is what our project structure will look like
     |-- index.js
 ```
 
+### Models
 First Let's create the model for our users collection:
 
 ```Javascript
@@ -255,6 +258,8 @@ module.exports = User;
 ```
 
 The plugins are optional, just make sure to remove `userSchema.plugin(toJSON)` if you don't plan on using it.
+
+### Dimrill Schemas
 
 Now let's write out the Schemas for Dimrill.
 We'll use .dmrl in the files that contain a schema to help make them stand out.
@@ -361,6 +366,8 @@ module.exports = Dimrill;
 
 Now that it's done let's setup our app.
 
+### Building the App
+
 ```Javascript
 //app.js
 
@@ -454,6 +461,8 @@ module.exports = router;
 
 ```
 
+### Generating the JWT token
+
 In the `routes/auth.js` we'll generate a JWT token when the user sends its credentials.
 
 ```Javascript
@@ -504,6 +513,8 @@ router.route("/generateToken").post(async (req, res) => {
 module.exports = router;
 
 ```
+
+### Middlewares
 
 Finally we can add our middleware, it will handle the verification of the JWT token, if that token is valid it will then verify wether or not the user is allowed to access the requested ressource.
 
@@ -563,6 +574,8 @@ module.exports = authorizeToken;
 
 ``` 
 
+### Testing
+
 Now let's begin testing start the server `node app.js`.
 Using Postman or the tool you prefer we will start by creating a new user:
 ```
@@ -607,4 +620,40 @@ With the following json as REQ body:
       }
     ]
 }
+
 ```
+
+Once the user has been created let's grab ourselves a token using the user we just created
+
+```
+POST http://localhost:3000/auth/generateToken
+
+{
+  "username":"jamesbond",
+  "password":"Strong/3456Pass_word",
+}
+
+```
+
+Copy the returned token to include it in the Headers.
+
+Let's test if it worked:
+```
+GET http://localhost:3000/agents/getAgentDetails?agentId=007
+HEADERS [
+  "bearer":<jwt_token
+]
+```
+
+will return `200 - Hello Agent!`.
+
+```
+GET http://localhost:3000/agents/getAgentDetails?agentId=009
+HEADERS [
+  "bearer":<jwt_token
+]
+```
+
+will return `403 - Forbidden`.
+
+Feel free to play around, you're done setting up a basic Dimrill authorization flow.
