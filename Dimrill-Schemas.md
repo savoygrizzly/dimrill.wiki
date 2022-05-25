@@ -51,7 +51,7 @@ When using complex authorization structures it is best practice to separate the 
 
 ## Parameters
 
-When declaring parameters in a Schema it's important to remember that the drna string that will be used to authorise the request will have its parameters (if it has any); Added in the order in which parameters are declared in the Schema.
+*When declaring parameters in a Schema it's important to remember that the drna string that will be used to authorise the request will have its parameters (if it has any); Added in the order in which parameters are declared in the Schema.*
 
 For instance this Schema:
 ```
