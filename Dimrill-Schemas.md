@@ -49,6 +49,34 @@ new Dimrill.Schema(
 
 When using complex authorization structures it is best practice to separate the Schema objects into separate files and to compile them all at the end.
 
+## Parameters
+
+When declaring parameters in a Schema it's important to remember that the drna string that will be used to authorise the request will have its parameters (if it has any); Added in the order in which parameters are declared in the Schema.
+
+For instance this Schema:
+```
+createTarget: [
+          {
+            name: "targetName",
+            Action: true,
+          },
+          {
+            name: "organization",
+            Action: true,
+          },
+          {
+            name: "id",
+            Ressource: true,
+            Action: true,
+          },
+        ],
+```
+
+Will return `createTarget:targetName/<targetName_value>:organization/<organization_value>:id/<id_value>`.
+Therefore a drna path like this `createTarget:*organization/<some_value>*`, would be a match.
+
+However `createTarget:*organization/<some_value>` would not necessarily match, since the parameter organization is not necessarily the last one supplied.
+ 
 ## Example
 
 When using complex authorization structures it is best practice to separate the Schema objects into separate files and to compile them all at the end.
