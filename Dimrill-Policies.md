@@ -128,7 +128,7 @@ That is because parameters are added to the drna string in the order in which th
 ## Using variables in DRNA statement
 
 Variables can be included in DRNA statements, using the `${variable:property}` notation.
-Note that **only** `req` will be available in a DRNA statement.
+Note that **only** the `req` object will be available in a DRNA statement.
 Sub-properties can be accesed using the standard dot notation.
 
 **IMPORTANT**
