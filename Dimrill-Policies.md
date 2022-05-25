@@ -80,3 +80,120 @@ The expression must go down the logical path to the targeted function, each step
 `service:categoryOne:subCategory:functionTargeted`
 
 Each step must start with a lowercase letter should be written in `camelCase` styled syntax for increased readability, although no style is enforced. There is no limitation on the number of steps.
+
+A path such as `service:categoryOne:subCategory:functionTargeted` is called "Dimrill RNA", or DRNA.
+It's important to note that DRNA's matchings are case sensitive.
+
+Dimrill also follows a first match rule. It will pick the first matched policy, wether or not a `Condition` is present, and wether or not this `Condition` will be validated.
+
+## Parameters and Wildcards
+
+Parameters are expressed as follow `:parameterName/parameterValue/parameterSubValue`.
+
+Parameters can be written following `camelCase` syntax or not, it is recommended to keep consistency. There is no limitation on the number of expressed parameters.
+
+The use of wildcards `*` is permitted, a wildcard will represent any combination of characters where it is placed.
+For example, the wildcard in the following statement: `service:categoryOne:subCategory:*`
+Allows access to any of the subsequent steps of `categoryOne:subCategory`
+
+If a wildcard is used as a `parameterValue` or sub-value, it will represent any subsequent value or sub-values for that parameter.
+For instance: `:parameterName/*` will include all the following:
+
+```
+
+:parameterName/parameterValue/parameterSubValue
+:parameterName/parameterValue/parameterSubValue2/parameterSubSubValue
+:parameterName/parameterValue/parameterSubValue2/parameterSubSubValue1
+:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue1
+:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue2
+:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue3
+:parameterName/parameterValue/parameterSubValue4/parameterSubSubValue1/somethingElse
+
+```
+
+However `service:categoryOne:subCategory:*parameterName/parameterValue` will include the following
+```
+service:categoryOne:subCategory:parameterName/parameterValue
+service:categoryOne:subCategory:otherParameterName/otherParameterValue:parameterName/parameterValue
+```
+
+But not the following
+```
+service:categoryOne:subCategory:parameterName/parameterValue:otherParameterName/otherParameterValue
+service:categoryOne:subCategory:other1ParameterName/other1ParameterValue:parameterName/parameterValue:otherParameterName/otherParameterValue
+```
+
+That is because parameters are added to the drna string in the order in which they are declared in the Schema (see [Schemas Parameters](https://github.com/sosickstudio/dimrill/wiki/Dimrill-Schemas#parameters)).
+
+## Using variables in DRNA statement
+
+Variables can be included in DRNA statements, using the `${variable:property}` notation.
+Note that **only** `req` will be available in a DRNA statement.
+Sub-properties can be accesed using the standard dot notation.
+
+**IMPORTANT**
+Variables will be extracted from `req.body`, `req.query`, `req.params` directly into the `req` object, possibly overwriting existing properties. 
+It is therefore **recommended** to format the `req` passed to Dimrill prior to using it. 
+
+Variables will have all whitespaces replaced by `-`. For example `Wild boar` will be turned into `Wild-boar`. 
+This is important as it may cause drna not to be matched and can become a headache. As a general rule it is recommended to format the inputs you would like passed as a drna variable to prevent any mishap.
+ 
+
+Let's assume we have a request for which the `req` object passed to dimrill looks as follow:
+```Javascript
+const req = {
+    animalName:"Truffier",
+    age:2,
+    race:"Wild Boar",
+    abilities:[
+        "fast_running",
+        "truffles_finding",
+        "giving_cuddles"
+    ],
+    body:{
+        eyes:"blue",
+        colors:{
+            main:"brown",
+            stripes:"black"
+        }
+    }
+};
+
+/*
+    With the following context object is passed to Dimrill,
+
+    ${req:animalName} -> Truffier
+    ${req:age} -> 2
+    ${req:body.eyes} -> blue
+    ${req:body.colors.main} -> brown
+    ${req:body.colors.stripes} -> black
+*/
+
+```
+
+There is no depth limitation on objects. However considering our example and as of **version:1.0.0**, it is currently not possible to access array elements in variables.
+
+```Javascript
+/*
+    The following will NOT work
+    ${req:abilities.0} -> Error
+    ${req:abilities[0]} -> Error
+*/
+```
+
+Using our above example the following statement:
+
+`service:categoryOne:subCategory:functionTargeted:name/${req:animalName}`  
+will translate to:
+
+`service:categoryOne:subCategory:functionTargeted:name/Truffier`
+
+It is possible to use multiple variables in the same expression:
+
+`service:categoryOne:subCategory:functionTargeted:nameAndRace/${req:animalName}-${req:race}`
+
+will yield:
+
+`service:categoryOne:subCategory:functionTargeted:name/Truffier-Wild-Boar`
+
+
