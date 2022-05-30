@@ -36,7 +36,7 @@ For instance:
 [["body","query"], req]
 ```
 
-With `req` equals:
+With `req` as:
 
 ```
 {
@@ -50,6 +50,7 @@ With `req` equals:
 ```
 
 Will become:
+
 ```
 {
   name:"John Doe",
