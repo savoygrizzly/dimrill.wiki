@@ -31,6 +31,13 @@ Can be either a single `object` or an `array` with the following structure:
 When passing an array as `req`, properties specified in the first element will be merged to a single object with or without sub-properties depending on whether the value of `keep` is `true` or `false`.
 
 For instance: 
+
+```
+[["body","query"], req]
+```
+
+With `req` equals:
+
 ```
 {
   body:{
