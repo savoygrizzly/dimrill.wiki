@@ -8,8 +8,8 @@
 
 `policies` Array containing all the policies passed to authorize the request.
 
-`req` Object containing the request made to the server. However it is **Strongly recommended** to extract the properties you might need in your policies. To achieve that pass an `array` containing either a `string` or an `array` with the property/ies you wish to extract as first element, then the req `object` from which said properties must be extracted: `
-[["properties","..."] | "property", req, merge]`, more about `req` below.
+`req` Object containing the request made to the server. However it is **Strongly recommended** to extract the properties you might need in your policies. To achieve that, pass an `array` containing either a `string` or an `array` with the property(ies) you wish to extract as first element, then the req `object` from which said properties must be extracted: `
+[["properties","..."] | "property", req, keep]`, more about `req` below.
 
 `user` Object containing the user's data necessary for the authorization process.
 
@@ -19,7 +19,16 @@
 
 ### req
 
-When passing an array as `req`, properties specified in the first element will be merged to a single object with or without sub-properties depending on whether the value of `merge` is `true` or `false`.
+Can be either a single `object` or an `array` with the following structure:
+```
+[
+  ["properties"]{array} or "property"{string},
+  req{object},
+  keep{boolean}, (Optional, default is false)
+]
+```
+
+When passing an array as `req`, properties specified in the first element will be merged to a single object with or without sub-properties depending on whether the value of `keep` is `true` or `false`.
 
 For instance: 
 ```
