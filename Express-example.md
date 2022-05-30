@@ -11,6 +11,10 @@ _N.B You can also download this example by cloning this repository and using the
 
 ## Express-example app
 
+### Prerequistes
+
+For this example you will need a running instance of mongoDB that you can access.
+
 ### Project structure
 
 This is what our project structure will look like
