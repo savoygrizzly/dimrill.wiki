@@ -15,6 +15,8 @@
 
 `context` Additional object containing other data that might be necessary for the authorization process.
  
+***
+
 ### req
 
 When passing an array as `req`, properties specified in the first element will be merged to a single object with or without sub-properties depending on whether the value of `merge` is `true` or `false`.
