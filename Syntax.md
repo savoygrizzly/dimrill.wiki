@@ -1,8 +1,10 @@
-# Dimrill.authorize()
+# Dimrill methods
+
+## Dimrill.authorize(drna: Array,  policies: Array, req: Object, user: Object, context: Object)
 
 `Dimrill.authorize()` is the function you will use to authorise a request.
 
-## Parameters
+### Parameters
 
 `drna` Array with a `string` with a value of either `Ressource` or `Action` as the first element. And the drna `string` to match as second element
 
@@ -17,7 +19,7 @@
  
 ***
 
-### req
+#### req
 
 Can be either a single `object` or an `array` with the following structure:
 ```
