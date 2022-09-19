@@ -261,3 +261,9 @@ $ref:"#/HookFunc/id:<Value>",
 If a hook with the specified name has been added to Dimrill, it will be called and the results (if any) will be inserted to the Policies being ran by `Dimrill.authorize`.
 
 See Hooks
+
+## Policies ressourcesMap
+
+`Dimrill.createRessourcesMap([Array: pages],[Array: policies])`
+
+Matches any partial policy match from Ressource included in the given policies. Useful to create a sitemap that the user has access to.
