@@ -9,7 +9,8 @@ Below is an example of a Dimrill Policy.
 ```Javascript
 
 const Policy = {
-
+  Version: "2022-05-02",
+  id: "a-policy-id",
   Statement: [
     {
       Effect: "Allow",
@@ -198,3 +199,65 @@ will yield:
 
 ## Including External Policies
 
+Policies can be included as a whole (replacing an entire policy), or as a Statement's segment (inserting a Statement inside the Statement's object or sub-object). 
+This feature can be particularly useful to share a single policy across multiple users without having the need to edit every single user's policies.
+
+In order to link an external policy the property `$ref` must be included.
+The value of `$ref` should be as follow:
+
+```
+#/id:<id_value_here>
+
+OR
+
+#/hookName/id:<id_value_here> //see Hooks
+
+```
+
+```
+const Policies = [
+  {
+    $ref: "#/id:<policyOne>",
+  },
+  {
+    id: "policyOne",
+    Version: "2022-05-02",
+    Statement: [
+      {
+        Effect: "Allow",
+        Ressource: [
+          "files:getSingleFile:fileId/*",
+          "files:geFileUpdate",
+        ],
+        Condition: {
+          "ToContext:StringEquals": {
+            creator_id: "${user:id}",
+          },
+        },
+      },
+    ],
+  },
+];
+```
+
+In the above example the first object in our array of policies will be replaced by the one with the id "policyOne".
+
+If more than one policies shared the same `id`, the first one matching would be returned.
+
+### Policies Hooks
+
+In order to include the `$ref` to external policies, Dimrill will by default look in the `Policies` pass to the `Dimrill.authorize` method. It is possible to specify a "hook"; A function that will be called to fetch the policy specified by `$ref`.
+
+In order to use a hook the name of the hook must be specified in the `$ref`'s value.
+
+```
+...
+
+$ref:"#/HookFunc/id:<Value>",
+
+...
+```
+
+If a hook with the specified name has been added to Dimrill, it will be called and the results (if any) will be inserted to the Policies being ran by `Dimrill.authorize`.
+
+See Hooks
