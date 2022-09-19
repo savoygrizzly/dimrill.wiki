@@ -16,7 +16,7 @@ const hookFunc = (regexMatch) => {
 };
 ```
 
-To add a hook, use the method `Dimrill.addHook([Function: hook],[Object: hookContext])`.
+To add a hook, use the method `Dimrill.addHook(hook: Function, hookContext: Object)`.
 
 Hooks will run using the provided `hookContext`. Therefore every global namespaces, external variables, modules... used inside of the hook must be declared in the context object passed as `hookContext`.
 
