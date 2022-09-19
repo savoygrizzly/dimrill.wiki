@@ -267,3 +267,46 @@ See Hooks
 `Dimrill.createRessourcesMap([Array: pages],[Array: policies])`
 
 Matches any partial policy match from Ressource included in the given policies. Useful to create a sitemap that the user has access to.
+
+```Javascript
+  const Policies = [
+  {
+    id: "df4f4",
+    Version: "2022-05-02",
+    Statement: [
+      {
+        Effect: "Allow",
+        Ressource: [
+          "files:getSingleFile:fileId/*",
+          "files:geFileUpdate",
+          "files:newOrder:pricelist/distributor",
+        ],
+        Condition: {
+          "ToContext:StringEquals": {
+            creator_id: "${user:id}",
+          },
+        },
+      },
+    ],
+  },
+];
+
+Dimrill.createRessourcesMap(
+    [
+      "files:geFileUpdate",
+      "files:getSingleFile",
+      "files:newOrder:.*",
+      "files:newOrder:pricelist/distributor",
+    ],
+    Policies
+  )
+);
+/*
+Returns
+  [
+    'files:geFileUpdate',
+    'files:getSingleFile',
+    'files:newOrder:pricelist/distributor'
+]
+*/
+```
