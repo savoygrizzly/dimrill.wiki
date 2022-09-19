@@ -264,7 +264,7 @@ See Hooks
 
 ## Policies ressourcesMap
 
-`Dimrill.createRessourcesMap([Array: pages],[Array: policies])`
+`Dimrill.createRessourcesMap(pages: Array, policies: Array)`
 
 Matches any partial policy match from Ressource included in the given policies. Useful to create a sitemap that the user has access to.
 
