@@ -196,4 +196,5 @@ will yield:
 
 `service:categoryOne:subCategory:functionTargeted:name/Truffier-Wild-Boar`
 
+## Including External Policies
 
