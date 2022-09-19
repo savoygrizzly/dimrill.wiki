@@ -82,3 +82,12 @@ Will return:
 ```
 ${req:name} --> ${req:body.name}
 ```
+
+## Dimrill.createRessourcesMap(pages: Array, policies: Array)
+
+### Parameters
+
+`pages` Array containing drna strings to be matched.
+
+`policies` Array containing the policies to be mapped against.
+
