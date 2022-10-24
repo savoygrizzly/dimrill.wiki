@@ -27,8 +27,10 @@ For example:
 const PoliciesModel = require("../models/policies.model") //mongoose policies model
 
 const findPolicyById = (regexMatch) => {
-  const policy = PoliciesModel.findOne({ policy_id: regexMatch[2] });
-  return policy ? policy : {};
+  return new Promise(async (resolve) => {
+    const policy = await PoliciesModel.findOne({ policy_id: regexMatch[2] });
+    resolve(policy ? policy.policy : {});
+  });
 };
 
 /*
