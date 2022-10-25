@@ -310,3 +310,11 @@ Returns
 ]
 */
 ```
+
+## Policies generateCompiledPolicies
+
+`generateCompiledPolicies(policies: Array)`
+
+Will generate the compiled policies when given array of policies. Useful to save ressources as the result can be stored and used in `Dimrill.authorize` instead of having to recompile the policies for a given user every time. 
+
+
