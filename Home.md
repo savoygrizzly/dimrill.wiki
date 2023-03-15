@@ -102,15 +102,17 @@ Dimrill.initialize({
 /*
   Voilà ! We can now use Dimrill as follow
 */
-
-let authorizer = Dimrill.authorize(
+async functionCheckAuth() {
+return await Dimrill.authorize(
   ["Action", "files:createFile"],
   Policies,
   req,
   user,
   context
 );
-console.log(authorizer); //{valid:true, query:{}}
+}
+
+console.log(functionCheckAuth()); //{valid:true, query:{}}
 
 ``` 
 
