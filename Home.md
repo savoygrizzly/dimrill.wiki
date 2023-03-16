@@ -53,7 +53,7 @@ const Policies = [
     Statement: [
       {
         Effect: "Allow",
-        Action: ["files:createFile:*fileName/Mission-Report"],
+        Action: ["files:createFile&fileName/Mission-Report"],
         Ressource: ["files:getFile"],
         Condition: {
           StringEquals: {
