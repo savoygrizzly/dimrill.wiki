@@ -106,7 +106,7 @@ To allow for any paramaters and their value to be present use either a wild card
 
 Or specify a parameter wildcard: `service:subService&*`.
 
-To enforce one or more parameters values but allow some you can use a wildcard either `service:subService&*parameter/forcedValue` or `service:subService&parameter/forcedValue&*`
+To enforce one or more parameters values but allow some you can use a wildcard either `service:subService*&parameter/forcedValue` or `service:subService&parameter/forcedValue&*`
 ## Using variables in DRNA statement
 
 Variables can be included in DRNA statements, using the `${variable:property}` notation.
