@@ -89,43 +89,24 @@ Dimrill also follows a first match rule. It will pick the first matched policy, 
 
 ## Parameters and Wildcards
 
-Parameters are expressed as follow `:parameterName/parameterValue/parameterSubValue`.
+**Parameters MUST be defined in the schema to be included**. Dimrill will automatically synthesise them to the drna to be matched or you can specify that certain values must be present yourself.
+
+Parameters are expressed as follow `service:subService&parameterName/parameterValue`.
 
 Parameters can be written following `camelCase` syntax or not, it is recommended to keep consistency. There is no limitation on the number of expressed parameters.
 
 The use of wildcards `*` is permitted, a wildcard will represent any combination of characters where it is placed.
-For example, the wildcard in the following statement: `service:categoryOne:subCategory:*`
-Allows access to any of the subsequent steps of `categoryOne:subCategory`
 
 If a wildcard is used as a `parameterValue` or sub-value, it will represent any subsequent value or sub-values for that parameter.
-For instance: `:parameterName/*` will include all the following:
+For instance: `&parameterName/*` will allow any given values for this parameter.
 
-```
+Parameters can be stacked as follow: `&parameterName/value&parameter2/otherValue`.
 
-:parameterName/parameterValue/parameterSubValue
-:parameterName/parameterValue/parameterSubValue2/parameterSubSubValue
-:parameterName/parameterValue/parameterSubValue2/parameterSubSubValue1
-:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue1
-:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue2
-:parameterName/parameterValue/parameterSubValue3/parameterSubSubValue3
-:parameterName/parameterValue/parameterSubValue4/parameterSubSubValue1/somethingElse
+To allow for any paramaters and their value to be present use either a wild card at the end of the service `service:subService*`.
 
-```
+Or specify a parameter wildcard: `service:subService&*`.
 
-However `service:categoryOne:subCategory:*parameterName/parameterValue` will include the following
-```
-service:categoryOne:subCategory:parameterName/parameterValue
-service:categoryOne:subCategory:otherParameterName/otherParameterValue:parameterName/parameterValue
-```
-
-But not the following
-```
-service:categoryOne:subCategory:parameterName/parameterValue:otherParameterName/otherParameterValue
-service:categoryOne:subCategory:other1ParameterName/other1ParameterValue:parameterName/parameterValue:otherParameterName/otherParameterValue
-```
-
-That is because parameters are added to the drna string in the order in which they are declared in the Schema (see [Schemas Parameters](https://github.com/sosickstudio/dimrill/wiki/Dimrill-Schemas#parameters)).
-
+To enforce one or more parameters values but allow some you can use a wildcard either `service:subService&*parameter/forcedValue` or `service:subService&parameter/forcedValue&*`
 ## Using variables in DRNA statement
 
 Variables can be included in DRNA statements, using the `${variable:property}` notation.
