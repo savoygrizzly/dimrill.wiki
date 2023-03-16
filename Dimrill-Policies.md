@@ -165,10 +165,10 @@ There is no depth limitation on objects. However considering our example and as 
 
 Using our above example the following statement:
 
-`service:categoryOne:subCategory:functionTargeted:name/${req:animalName}`  
+`service:categoryOne:subCategory:functionTargeted&name/${req:animalName}`  
 will translate to:
 
-`service:categoryOne:subCategory:functionTargeted:name/Truffier`
+`service:categoryOne:subCategory:functionTargeted&name/Truffier`
 
 It is possible to use multiple variables in the same expression:
 
@@ -176,7 +176,7 @@ It is possible to use multiple variables in the same expression:
 
 will yield:
 
-`service:categoryOne:subCategory:functionTargeted:name/Truffier-Wild-Boar`
+`service:categoryOne:subCategory:functionTargeted&name/Truffier-Wild-Boar`
 
 ## Including External Policies
 
@@ -207,7 +207,7 @@ const Policies = [
       {
         Effect: "Allow",
         Ressource: [
-          "files:getSingleFile:fileId/*",
+          "files:getSingleFile&fileId/*",
           "files:geFileUpdate",
         ],
         Condition: {
@@ -258,9 +258,9 @@ Matches any partial policy match from Ressource included in the given policies. 
       {
         Effect: "Allow",
         Ressource: [
-          "files:getSingleFile:fileId/*",
+          "files:getSingleFile&fileId/*",
           "files:geFileUpdate",
-          "files:newOrder:pricelist/distributor",
+          "files:newOrder&pricelist/distributor",
         ],
         Condition: {
           "ToContext:StringEquals": {
@@ -276,8 +276,8 @@ Dimrill.createRessourcesMap(
     [
       "files:geFileUpdate",
       "files:getSingleFile",
-      "files:newOrder:.*",
-      "files:newOrder:pricelist/distributor",
+      "files:newOrder*",
+      "files:newOrder&pricelist/distributor",
     ],
     Policies
   )
@@ -287,7 +287,7 @@ Returns
   [
     'files:geFileUpdate',
     'files:getSingleFile',
-    'files:newOrder:pricelist/distributor'
+    'files:newOrder&pricelist/distributor'
 ]
 */
 ```
