@@ -488,7 +488,7 @@ With the following json as REQ body:
         "Statement": [
           {
             "Effect": "Allow",
-            "Action": ["system:targets:createTarget*:organizationId/09092"],
+            "Action": ["system:targets:createTarget*&organizationId/09092"],
             "Ressource": ["system:targets:getTarget*"]
           },
           {
