@@ -44,9 +44,9 @@ Sub-properties can be accesed using the standard dot notation.
 
 Dimirill supports the following operators:
 
-- `StringStrictlyEquals` Compares two strings (case sensitive, hard equality), JS equivalent: `String(leftOperator) === String(rightOperator)`
+- **StringStrictlyEquals** Compares two strings (case sensitive, hard equality), JS equivalent: `String(leftOperator) === String(rightOperator)`
 
-- `StringEquals` Compares two strings, JS equivalent: `String(leftOperator) == String(rightOperator)`
+- **StringEquals** Compares two strings, JS equivalent: `String(leftOperator) == String(rightOperator)`
 
 - `StringStrictlyNotEquals` Compares two strings (case sensitive, hard equality), JS equivalent: `String(leftOperator) !== String(rightOperator)`
 
