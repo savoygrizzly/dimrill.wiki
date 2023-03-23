@@ -45,20 +45,37 @@ Sub-properties can be accesed using the standard dot notation.
 Dimirill supports the following operators:
 
 - `StringStrictlyEquals` Compares two strings (case sensitive, hard equality), JS equivalent: `String(leftOperator) === String(rightOperator)`
+
 - `StringEquals` Compares two strings, JS equivalent: `String(leftOperator) == String(rightOperator)`
+
 - `StringStrictlyNotEquals` Compares two strings (case sensitive, hard equality), JS equivalent: `String(leftOperator) !== String(rightOperator)`
+
 - `StringNotEquals` Compares two strings (soft), JS equivalent: `String(leftOperator) != String(rightOperator)`
+
 - `NumericEquals` Compares two Numbers, JS equivalent: `Number(leftOperator) === Number(rightOperator)`
+
 - `NumericNotEquals` Compares two Numbers, JS equivalent: `Number(leftOperator) !== Number(rightOperator)`
+
 - `NumericLessThan` Operators must be Numeric values, check wether the left operator is smaller than the right operator, JS equivalent: `Number(leftOperator) < Number(rightOperator)`
+
 - `NumericLessThanEquals` Operators must be Numeric values, check wether the left operator is smaller or equal to the right operator, JS equivalent: `Number(leftOperator) <= Number(rightOperator)`
+
 - `NumericGreaterThan` Operators must be Numeric values, check wether the left operator is superior to the right operator, JS equivalent: `Number(leftOperator) > Number(rightOperator)`
+
 - `NumericGreaterThanEquals` Operators must be Numeric values, check wether the left operator is superior or equal to the right operator, JS equivalent: `Number(leftOperator) >= Number(rightOperator)`
+
 - `DateEquals` Operators must be instances of `Date`, check wether the left operator is equal to the right operator, JS equivalent: `leftOperator.getTime() === rightOperator.getTime()`
+
 - `DateNotEquals` Operators must be instances of `Date`, check wether the left operator is different from the right operator, JS equivalent: `leftOperator.getTime() !== rightOperator.getTime()`
+
 - `DateLessThan` Operators must be instances of `Date`, check wether the left operator is smaller than the right operator, JS equivalent: `leftOperator.getTime() < rightOperator.getTime()`
+
 - `DateLessThanEquals` Operators must be instances of `Date`, check wether the left operator is smaller or equal to the right operator, JS equivalent: `leftOperator.getTime() <= rightOperator.getTime()`
+
 - `DateGreaterThan` Operators must be instances of `Date`, check wether the left operator is greater than the right operator, JS equivalent: `leftOperator.getTime() > rightOperator.getTime()`
+
 - `DateGreaterThanEquals` Operators must be instances of `Date`, check wether the left operator is greater or equal to the right operator, JS equivalent: `leftOperator.getTime() >= rightOperator.getTime()`
+
 - `Bool` Compares two booleans, JS equivalent: `Boolean(leftOperator) === Boolean(rightOperator)`
+
 - `InArray` Check wether left operator (Array) includes the right operator (Any), JS equivalent: `Array(leftOperator).includes(rightOperator)`
