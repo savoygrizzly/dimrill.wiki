@@ -1,8 +1,8 @@
 # Generalities
 
 Dimrill's conditions allow for a statement to be validated or not depending on a defined condition.
-Conditions can also yield a query object to be returned and used later on a database query for example. 
-If a condition **only** returns a query and does not validate input it will always be declared as `valid`. 
+Conditions can also yield a query object to be returned and used later on a database query for example.
+If a condition **only** returns a query and does not validate input it will always be declared as `valid`.
 Otherwise the condition will return `valid` depending on it's operators result.
 
 ## Declaration
@@ -43,5 +43,5 @@ Sub-properties can be accesed using the standard dot notation.
 #Operators
 
 Dimirill supports the following operators:
-    - `StringStrictlyEquals` Compares to strings (case sensitive) JS equivalent: `===`
-    - `StringEquals` Compares to strings JS equivalent: `==`
+_ `StringStrictlyEquals` Compares to strings (case sensitive) JS equivalent: `===`
+_ `StringEquals` Compares to strings JS equivalent: `==`
