@@ -39,3 +39,9 @@ Variables can then be accessed in a statement using the following syntax, simila
 `${variable:property}`
 
 Sub-properties can be accesed using the standard dot notation.
+
+#Operators
+
+Dimirill supports the following operators:
+    - `StringStrictlyEquals` Compares to strings (case sensitive) JS equivalent: `===`
+    - `StringEquals` Compares to strings JS equivalent: `==`
