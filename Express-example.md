@@ -413,7 +413,7 @@ const jwt = require("jsonwebtoken");
 
 const Dimrill = require("../dimrill");
 
-const authorizeToken = (drna_array) => {
+const authorizeToken = async (drna_array) => {
   return (req, res, next) => {
     const authHeader = req.headers["bearer"];
     const token = authHeader || authHeader.split(" ")[1];
@@ -430,7 +430,7 @@ const authorizeToken = (drna_array) => {
         otherwise we'll pass the query params.
         */
       const formattedReq = req.method == "POST" ? req.body : req.query;
-      const authorizer = Dimrill.authorize(
+      const authorizer = await Dimrill.authorize(
         drna_array,
         policies,
         formattedReq,
