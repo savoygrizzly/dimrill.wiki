@@ -26,8 +26,6 @@ Operators can be joined together using `:`, to a maximum of 3 stacked operators.
 
 ## Using variables
 
-## Using variables
-
 In a Dimrill condition the 3 following variables are accessible in a policy scope:
 
 `req` Which should contain the request sent to the server.
