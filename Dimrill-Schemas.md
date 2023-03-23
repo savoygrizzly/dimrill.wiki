@@ -214,7 +214,7 @@ const Policies = [
             We'll allow Bond to create any new target as long as the organization parameter is the one from Renard's (09092)
             We'll also allow him to see any targets in the system
         */
-        Action: ["secretsystem:targets:createTarget:*:organizationId/09092"],
+        Action: ["secretsystem:targets:createTarget*organizationId/09092"],
         Ressource: ["secretsystem:targets:getTarget*"],
       },
       {
